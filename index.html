@@ -880,8 +880,6 @@ details.medidas td,details.medidas th{padding:8px 6px}
 ' vec2 cq=p*3.2+n.xy*.6;float c=ruido(cq+t*.35)-ruido(cq*1.03-t*.3+3.1);c=pow(1.-clamp(abs(c)*6.,0.,1.),6.);',
 ' agua+=vec3(.03,.04,.04)*c*(1.-uv.y)*(1.-hd*.45);',
 ' agua+=vec3(-.05,-.03,.0)*clamp(-h,0.,1.);',
-' float esp=smoothstep(.55,.85,h+.35*ruido(p*6.+t*.4))*smoothstep(.4,.75,ruido(p*11.-t*.7));',
-' agua=mix(agua,vec3(.86,.92,.93),esp*.45);',
 ' vec3 col=mix(agua,cielo,F*.9*(1.-hd*.7))+sp*vec3(1.,.97,.92);',
 ' col=pow(col,vec3(.96));',
 ' gl_FragColor=vec4(col,1.);}'
