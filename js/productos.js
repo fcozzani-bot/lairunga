@@ -87,7 +87,7 @@ window.LAIRUNGA = {
       top: { corte: 'Triángulo de tiras finas', detalle: 'Se ata al cuello y en la espalda.' },
       bombacha: { corte: 'Colaless de tiras', detalle: 'Se ata a los costados.' },
       descripcion: 'Cuadrillé vichy marrón con bordes y tiras en marrón liso.',
-      foto: 'img/ambar-marron.jpg',
+      foto: 'img/ambar-marron-2.jpg',
       dibujo: { pat: 'cuadrille', c1: '#fbfbf8', c2: '#5a3222', top: 'triangulo', abajo: 'cola', fondo: '#d8cdbb' } },
 
     { id: 'ambar-negra', nombre: 'Ámbar Negra', tipo: 'estampa', estampa: 'cuadrille', precio: 40000,
