@@ -79,7 +79,7 @@ window.LAIRUNGA = {
       top: { corte: 'Triángulo de tiras finas', detalle: 'Se ata al cuello y en la espalda.' },
       bombacha: { corte: 'Colaless de tiras', detalle: 'Se ata a los costados.' },
       descripcion: 'Cuadrillé vichy rojo con bordes y tiras en rojo liso.',
-      foto: 'img/ambar-roja.jpg',
+      foto: 'img/ambar-roja-2.jpg',
       dibujo: { pat: 'cuadrille', c1: '#fbfbf8', c2: '#e0383a', top: 'triangulo', abajo: 'cola', fondo: '#d8cdbb' } },
 
     { id: 'ambar-marron', nombre: 'Ámbar Marrón', tipo: 'estampa', estampa: 'cuadrille', precio: 40000,
