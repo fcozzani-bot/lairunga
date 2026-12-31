@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lairunga · bikinis</title>
-<meta name="description" content="Lairunga: catálogo de bikinis lisas y estampadas. Precios, talles y medidas. Pedidos por WhatsApp, pago por transferencia.">
+<title>Lairunga</title>
+<meta name="description" content="Bikinis y ropa importada">
+<meta property="og:title" content="Lairunga">
+<meta property="og:description" content="Bikinis y ropa importada">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lairunga">
+<meta property="og:image" content="https://lairunga.lairunga.workers.dev/media/portada-nueva-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300..700;1,300..700&display=swap">
@@ -810,7 +815,7 @@ details.medidas td,details.medidas th{padding:8px 6px}
       var arriba=function(y,suave){ document.documentElement.style.scrollBehavior='auto'; scrollTo({top:y,behavior:suave?'smooth':'instant'}); setTimeout(function(){document.documentElement.style.scrollBehavior=''},50); };
       if(h==='comprar'){ setTimeout(function(){ var el=$('#comprar'); arriba(el.getBoundingClientRect().top+scrollY-70, previa==='inicio'&&!reduce); },30); }
       else if(previa!==cual||h==='inicio'||esProd) setTimeout(function(){arriba(0,false)},0);
-      var tit={bikinis:'Bikinis brasileñas',ropa:'Ropa italiana',privacidad:'Política de privacidad',terminos:'Términos, envíos y retiros','cambios-y-devoluciones':'Cambios y devoluciones',arrepentimiento:'Botón de arrepentimiento'}; if(!esProd) document.title=tit[cual]?tit[cual]+' · Lairunga':'Lairunga · bikinis brasileñas y ropa italiana';
+      var tit={bikinis:'Bikinis brasileñas',ropa:'Ropa italiana',privacidad:'Política de privacidad',terminos:'Términos, envíos y retiros','cambios-y-devoluciones':'Cambios y devoluciones',arrepentimiento:'Botón de arrepentimiento'}; if(!esProd) document.title=tit[cual]?tit[cual]+' · Lairunga':'Lairunga';
     }
     addEventListener('hashchange',ir); ir();
   })();
