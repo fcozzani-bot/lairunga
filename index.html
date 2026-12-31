@@ -39,6 +39,8 @@ main{position:relative;z-index:1;padding-bottom:clamp(64px,8vw,120px)}
 
 /* Encabezado: transparente sobre el agua, se empaña al bajar y se vuelve claro sobre el agua honda */
 .cab{position:fixed;left:0;right:0;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;color:var(--tinta);background:transparent;transition:background-color .5s,color .5s}
+/* al bajar, el navbar se vuelve agua esmerilada para que el contenido no se pise con el menú */
+.cab.velado{background:rgba(75,161,199,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 rgba(255,255,255,.25)}
 .cab.hondo{color:#f3f1ec;--tinta:#f3f1ec;--linea:rgba(255,255,255,.22)}
 .cab.hondo{background:rgba(10,26,46,.45)}
 .cab nav{display:flex;gap:clamp(12px,1.6vw,24px)}
