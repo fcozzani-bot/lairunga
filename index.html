@@ -318,7 +318,7 @@ details.medidas td,details.medidas th{padding:8px 6px}
 .aviso{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;background:var(--tinta);color:var(--papel);padding:11px 18px;border-radius:999px;font-size:13.5px;transition:.35s;z-index:60;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .aviso.ver{opacity:1;transform:translate(-50%,0)}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -533,7 +533,7 @@ details.medidas td,details.medidas th{padding:8px 6px}
 <script>
 (function(){
   var D = window.LAIRUNGA, P = D.productos;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; /* el video y las animaciones se ven siempre, aunque la compu tenga las animaciones desactivadas */
   var $ = function(s,c){return (c||document).querySelector(s)};
   var plata = function(n){return (n==null||isNaN(n)) ? 'Consultar' : '$ ' + Math.round(n).toLocaleString('es-AR')};
   var importe = function(p,c){return p.precio==null ? null : p.precio*(c||1)};
