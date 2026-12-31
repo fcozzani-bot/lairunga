@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lairunga · bikinis</title>
+<meta name="description" content="Lairunga: catálogo de bikinis lisas y estampadas. Precios, talles y medidas. Pedidos por WhatsApp, pago por transferencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300..700;1,300..700&display=swap">
+<style>
+/* Catálogo claro sobre el mar de la demo 9, fijo de fondo y siempre claro; la portada es el video, difuminado en el agua. */
+:root{
+  --tinta:#000; --suave:#000; --linea:rgba(0,0,0,.18);
+  --fondo:#f4f1eb; --papel:#fbfaf7; --coral:#d8402f; --agua:#1f8f8a;
+  --f:'Crimson Pro',Georgia,'Times New Roman',serif;
+  --gutter:clamp(16px,2.4vw,40px);
+  --curva:cubic-bezier(.3,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-size-adjust:.5;background:var(--fondo);color:var(--tinta);font-family:var(--f);font-size:15px;line-height:1.4;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wrap{padding-inline:var(--gutter)}
+.mayus{text-transform:uppercase;letter-spacing:.05em}
+
+/* El agua: fija detrás de toda la web, como el cielo de otro pulso. Arriba es orilla clara; bajando, se hace hondo. */
+.agua-fija{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:linear-gradient(180deg,#9fd6dc 0%,#4f97b5 55%,#173a5c 100%)}
+main{position:relative;z-index:1;padding-bottom:clamp(64px,8vw,120px)}
+
+/* Encabezado: transparente sobre el agua, se empaña al bajar y se vuelve claro sobre el agua honda */
+.cab{position:fixed;left:0;right:0;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;color:var(--tinta);background:transparent;transition:background-color .5s,color .5s}
+.cab.hondo{color:#f3f1ec;--tinta:#f3f1ec;--linea:rgba(255,255,255,.22)}
+.cab.hondo{background:rgba(10,26,46,.45)}
+.cab nav{display:flex;gap:clamp(12px,1.6vw,24px)}
+.cab nav a{font-size:14px;padding:3px 0;border-bottom:1px solid transparent;transition:border-color .25s}
+.cab nav a:hover,.cab nav a[aria-current]{border-color:currentColor}
+.cab .logo{display:block;font:400 34px/1 var(--f);font-size-adjust:none;letter-spacing:.005em;color:#2e2b28;transition:opacity .3s}
+.cab .logo:hover{opacity:.75}
+.cab .der{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.btn-bolsa{position:relative;display:inline-flex;align-items:center;border:0;background:none;padding:6px;cursor:pointer;font-size:14px;color:inherit;transition:opacity .25s}
+.btn-bolsa:hover{opacity:.7}
+.cab.hondo .btn-bolsa:hover{opacity:.7}
+.btn-bolsa svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.btn-bolsa .cuenta{position:absolute;top:-2px;right:-6px;min-width:0;height:auto;border-radius:0;background:none;color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.35);display:grid;place-items:center;font-size:10.5px;line-height:1;font-variant-numeric:tabular-nums;padding:0 4px}
+.btn-bolsa .cuenta[data-v="0"]{display:none}
+.btn-bolsa.salta .cuenta{animation:salta .5s var(--curva)}
+@keyframes salta{40%{transform:scale(1.35)}}
+@media (max-width:760px){.cab{grid-template-columns:auto 1fr;height:auto;padding:10px 16px 0;row-gap:4px}.cab .logo{justify-self:start;grid-row:1}.cab .logo{font-size:29px}.cab .der{grid-row:1}.cab nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:9px}.cab nav a{font-size:11.5px;white-space:nowrap}.video{padding-top:92px}#v-bikinis,#v-ropa,#v-producto,.vista.legal{padding-top:92px}}
+
+
+/* Portada: el video a todo lo ancho, con los cuatro bordes difuminados en el agua */
+.video{position:relative;--borde:clamp(36px,7vw,110px);padding-top:64px}
+.video video{width:100%;aspect-ratio:16/9;max-height:calc(100svh - 64px);object-fit:cover;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) calc(var(--borde)*.4),#000 var(--borde),#000 calc(100% - var(--borde)),rgba(0,0,0,.25) calc(100% - var(--borde)*.4),transparent 100%),linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) calc(var(--borde)*.4),#000 var(--borde),#000 calc(100% - var(--borde)),rgba(0,0,0,.25) calc(100% - var(--borde)*.4),transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) calc(var(--borde)*.4),#000 var(--borde),#000 calc(100% - var(--borde)),rgba(0,0,0,.25) calc(100% - var(--borde)*.4),transparent 100%),linear-gradient(to bottom,transparent 0,rgba(0,0,0,.25) calc(var(--borde)*.4),#000 var(--borde),#000 calc(100% - var(--borde)),rgba(0,0,0,.25) calc(100% - var(--borde)*.4),transparent 100%);
+  mask-composite:intersect}
+.video figcaption{text-align:center;color:#f6f4f0;font-size:13px;margin-top:-10px;text-shadow:0 1px 12px rgba(20,30,36,.35)}
+
+/* prueba: video a pantalla completa, sin difuminar (sacando la clase "pantalla" vuelve el difuminado) */
+.video.pantalla{padding-top:var(--arriba)!important;height:100svh;box-sizing:border-box;--arriba:72px;--abajo:clamp(64px,10svh,100px)}
+.video.pantalla video{display:block;width:100%;height:calc(100svh - var(--arriba) - var(--abajo));margin:0;max-height:none;aspect-ratio:auto;object-fit:cover;--fundido:clamp(36px,6vh,70px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) calc(var(--fundido)*.35),#000 var(--fundido),#000 calc(100% - var(--fundido)),rgba(0,0,0,.35) calc(100% - var(--fundido)*.35),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) calc(var(--fundido)*.35),#000 var(--fundido),#000 calc(100% - var(--fundido)),rgba(0,0,0,.35) calc(100% - var(--fundido)*.35),transparent 100%)}
+@media (max-width:760px){.video.pantalla{--arriba:84px;--abajo:64px}}
+.video.pantalla figcaption{display:none}
+@media (max-width:700px){.video video{aspect-ratio:auto;height:calc(78svh - 64px);object-position:62% 50%}}
+
+/* Secciones directo sobre el agua */
+.vidrio{} /* sin paño: las fotos y el texto van directo sobre el agua */
+.vidrio .sec-tit:first-child{margin-top:0}
+
+/* Lo hondo: texto claro sobre el agua oscura */
+.hondo{--tinta:#f3f1ec;--suave:rgba(243,241,236,.82);--linea:rgba(255,255,255,.22);color:var(--tinta);text-shadow:0 1px 12px rgba(0,12,28,.55)}
+.hondo .boton.claro{background:#f3f1ec;color:#0d2238}
+.hondo .boton.claro:hover{background:var(--coral);color:#fff}
+
+/* Títulos de sección */
+section.sec{padding-top:clamp(56px,7vw,110px)}
+.sec-tit{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--tinta);padding-top:12px;margin-bottom:clamp(18px,2.4vw,30px)}
+.sec-tit .n{font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums}
+.sec-tit h2{margin:0;font:500 clamp(20px,2vw,28px)/1.1 var(--f);text-transform:uppercase;letter-spacing:.05em}
+.sec-tit .der{margin-left:auto;color:var(--suave);font-size:14px}
+
+/* Filtros: lisas / con estampa → subsecciones */
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.filtros button{background:none;border:0;border-bottom:1.5px solid transparent;border-radius:0;padding:6px 0;margin-right:18px;cursor:pointer;font-size:13.5px;transition:border-color .2s,opacity .2s;opacity:.82}
+.filtros button:hover{opacity:1}
+.filtros button[aria-pressed="true"]{opacity:1;border-color:currentColor;font-weight:600}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--curva),margin .45s var(--curva)}
+.sub>div{overflow:hidden}
+.sub.abierta{grid-template-rows:1fr;margin-top:10px}
+.sub .filtros{padding:2px 0 2px 14px;border-left:1.5px solid var(--coral);margin-left:4px}
+.sub .filtros button{font-size:12.5px;padding:4px 0;margin-right:16px}
+.barra{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:28px}
+
+/* Grilla */
+.grilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px clamp(12px,1.6vw,26px)}
+@media (max-width:1000px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+.prod{display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.grilla.animar .prod{animation:entra .5s var(--curva) backwards}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+.prod .marco{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bg,#e8e4dd);display:grid;place-items:center}
+.prod .marco svg{width:86%;transition:transform .8s var(--curva)}
+.prod .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--curva)}
+.prod:hover .marco svg,.prod:hover .marco img{transform:scale(1.05)}
+.prod .marco img.alt{opacity:0;transition:opacity .5s,transform .8s var(--curva)}
+.prod:hover .marco img.alt{opacity:1}
+.puntos-color{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.puntos-color i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(20,20,20,.25)}
+.chips.colores button{display:inline-flex;align-items:center;gap:8px}
+.chips.colores i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px rgba(20,20,20,.25)}
+.prod .tag{position:absolute;left:10px;top:10px;font-size:11.5px;background:rgba(251,250,247,.9);padding:3px 9px;border-radius:999px}
+.prod .tipo{position:absolute;right:10px;bottom:10px;font-size:11px;color:var(--suave);background:rgba(251,250,247,.75);padding:3px 8px;border-radius:999px}
+.prod .info{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:2px;align-items:center}
+.prod .nombre{font-size:14px}
+.prod .precio{font-size:14px;color:var(--suave);font-variant-numeric:tabular-nums}
+.prod .talles-mini{grid-column:1/-1;font-size:12px;color:var(--suave);letter-spacing:.02em;margin-top:2px}
+.prod .talles-mini s{opacity:.45}
+.prod .ver{grid-column:2;grid-row:1/3;border:1px solid var(--tinta);border-radius:999px;background:none;padding:6px 12px;cursor:pointer;font-size:11.5px;transition:background-color .25s,color .25s}
+.prod:hover .ver{background:var(--tinta);color:var(--papel)}
+.vacio{grid-column:1/-1;padding:40px 0;color:var(--suave)}
+.gota{position:absolute;z-index:3;width:0;height:0;pointer-events:none}
+.gota i{position:absolute;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);transform:scale(.05);opacity:.9;animation:gota 1.4s cubic-bezier(.2,.6,.3,1) forwards}
+.gota i:nth-child(2){animation-delay:.18s}.gota i:nth-child(3){animation-delay:.36s}
+@keyframes gota{to{transform:scale(1);opacity:0}}
+
+/* Vistas: inicio, bikinis y ropa italiana */
+.vista[hidden]{display:none}
+#v-bikinis,#v-ropa,#v-producto,.vista.legal{padding-top:64px;min-height:calc(100svh - 70px)}
+.wrap-mar{margin-inline:var(--gutter)}
+
+/* Carrusel de bikinis del inicio */
+.carrusel-marco{position:relative}
+.carrusel{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;padding:4px var(--gutter) 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel .prod{flex:0 0 clamp(200px,23vw,330px)}
+@media (hover:none){.ver-todas{border-bottom:1px solid currentColor;padding-bottom:1px;color:var(--tinta)!important;font-size:12.5px}}
+
+/* Página de cada bikini (formato otropulso) */
+.volver-fila{padding-top:clamp(10px,1.4vw,18px)}
+.pdp{padding-top:clamp(8px,1vw,14px)}
+.volver{display:inline-block;font-size:13px;margin-bottom:16px;border-bottom:1px solid transparent;transition:border-color .2s}
+.volver:hover{border-color:currentColor}
+.pdp{max-width:1160px;margin-inline:auto}
+.pdp-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.galeria{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;position:sticky;top:84px}
+.galeria.sola{grid-template-columns:minmax(0,1fr)}
+.g-miniaturas{display:grid;gap:10px;align-content:start}
+.g-miniaturas button{padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;opacity:.55;transition:opacity .2s;box-shadow:0 0 0 1px rgba(20,20,20,.08)}
+.g-miniaturas button[aria-selected="true"],.g-miniaturas button:hover{opacity:1}
+.g-miniaturas button[aria-selected="true"]{box-shadow:0 0 0 1.5px var(--tinta)}
+.g-miniaturas img{width:100%;height:100%;object-fit:cover;display:block}
+.g-grande{position:relative;aspect-ratio:3/4;width:min(30vw,calc((100svh - 170px)*.75),420px);border-radius:16px;overflow:hidden;background:var(--bg,#e8e4dd);display:grid;place-items:center}
+.g-grande svg{height:80%;width:auto}
+.g-grande img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--curva)}
+.g-grande img.ver{opacity:1}
+.g-flecha{position:absolute;top:calc(50% - 20px);width:40px;height:40px;border:0;border-radius:50%;background:rgba(251,250,247,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:22px;line-height:1;cursor:pointer;color:var(--tinta);transition:transform .2s}
+.g-flecha:hover{transform:scale(1.08)}
+.g-flecha.ant{left:14px}.g-flecha.sig{right:14px}
+.g-cuenta{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(251,250,247,.8);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.pdp-datos{display:grid;gap:28px;justify-items:center;text-align:center}
+.pdp .chips{justify-content:center}
+.pdp-acciones{width:min(100%,380px)}
+#fichaCuerpo{display:grid;gap:28px;justify-items:center}
+.pdp-nombre{margin:0;font:500 clamp(40px,5vw,64px)/1 var(--f);letter-spacing:.04em}
+#fichaCuerpo .ficha-desc{font-size:17px;line-height:1.5;max-width:52ch;margin:-6px 0 0}
+.pdp-cortes{margin:-8px 0 0;font-size:15px;line-height:1.55;color:var(--suave)}
+.pdp-cortes b{font-weight:600;color:var(--tinta)}
+.pdp-precio{margin:-14px 0 0;font-size:clamp(22px,2.2vw,28px);font-variant-numeric:tabular-nums}
+.pdp-precio .precio{font-size:clamp(26px,2.6vw,32px);font-variant-numeric:tabular-nums}
+.pdp-nota{font-size:14px;color:var(--suave)}
+.pdp .elegir .et{font-size:12.5px}
+.pdp .chips{gap:4px 22px}
+.pdp .chips button{border:0;border-bottom:1.5px solid transparent;border-radius:0;min-width:0;padding:6px 2px;background:none;color:var(--tinta);font-size:16px}
+.pdp .chips button:hover{border-color:var(--linea)}
+.pdp .chips button[aria-pressed="true"]{background:none;color:var(--tinta);border-color:currentColor;font-weight:600}
+.chips.fijo span{display:inline-flex;border-radius:999px;padding:9px 16px;font-size:13.5px;background:var(--tinta);color:var(--papel)}
+.pdp-acciones{display:grid;gap:14px;justify-items:center}
+.pdp-acciones .boton{width:auto;justify-content:center;padding:6px 2px;background:none;color:var(--tinta);border-radius:0;border-bottom:1.5px solid currentColor;font-size:15px}
+.pdp-acciones .boton:hover{background:none;color:var(--tinta);opacity:.7}
+.pdp-acciones .consultar{font-size:15px;border-bottom:1px solid currentColor}
+.otras{padding-top:clamp(56px,7vw,100px)}
+.otras-tit{display:flex;align-items:center;gap:12px;margin:0 auto 18px;font:500 14px/1 var(--f);letter-spacing:.06em}
+.otras-tit span{width:28px;height:1px;background:currentColor}
+@media (max-width:860px){
+  .pdp-grid{grid-template-columns:1fr}
+  .galeria{position:static;grid-template-columns:1fr}
+  .g-miniaturas{order:2;grid-auto-flow:column;grid-auto-columns:64px;justify-content:center}
+  .g-grande{width:min(100%,400px);justify-self:center}
+}
+
+/* Pie: legales y redes */
+footer.pie{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;border-top:1px solid var(--tinta);padding-block:18px 22px;font-size:14px}
+.pie-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.pie-legal a{border-bottom:1px solid transparent;transition:border-color .2s}
+.pie-legal a:hover,.pie-legal a[aria-current]{border-color:currentColor}
+.redes{display:flex;gap:14px;align-items:center}
+.redes a{display:grid;place-items:center;width:26px;height:26px;transition:transform .25s var(--curva),opacity .2s}
+.redes a:hover{transform:translateY(-2px);opacity:.7}
+.redes svg{width:22px;height:22px;fill:currentColor}
+.redes svg.trazo{fill:none;stroke:currentColor;stroke-width:1.7}
+.redes svg .punto{fill:currentColor;stroke:none}
+@media (max-width:760px){footer.pie{flex-direction:column;text-align:center}}
+main{padding-bottom:clamp(40px,5vw,80px)!important}
+
+/* Páginas legales */
+.legal .sec{max-width:780px;margin-inline:auto;padding-top:clamp(40px,6vw,80px)}
+.legal h1{margin:4px 0 6px;font:500 clamp(36px,5vw,58px)/1.02 var(--f)}
+.legal h2{margin:34px 0 8px;font:600 clamp(19px,1.8vw,22px)/1.2 var(--f)}
+.legal p,.legal li{font-size:17px;line-height:1.55;margin:0 0 10px}
+.legal ul{margin:0 0 10px;padding-left:20px}
+.legal a{text-decoration:underline;text-underline-offset:2px}
+.legal-sup{margin:0;font-size:13px;color:var(--suave)}
+.legal-fecha{color:var(--suave);font-size:15px!important}
+.arrep-boton{margin:22px 0!important}
+.legal .arrep-boton .boton{text-decoration:none}
+mark.falta{background:#ffe066;color:#141414;padding:0 3px;border-radius:2px}
+
+/* Ropa italiana (por ahora, aviso) */
+.proximo{margin:0;max-width:52ch;font-size:clamp(17px,1.6vw,21px);line-height:1.4}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--linea)}
+th{font-weight:500;font-size:12px;text-transform:uppercase;color:var(--suave)}
+td:first-child,th:first-child{padding-left:0}
+.nota{color:var(--suave);font-size:14px;margin:14px 0 0;max-width:56ch}
+
+/* Cómo comprar */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+@media (max-width:900px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pasos{grid-template-columns:1fr}}
+.pasos div{border-top:1px solid var(--linea);padding-top:14px}
+.pasos .num{font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums}
+.pasos h3{margin:8px 0 8px;font:500 clamp(18px,1.6vw,22px)/1.15 var(--f);text-transform:uppercase;letter-spacing:.05em}
+.pasos p{margin:0;color:var(--suave);font-size:15px;line-height:1.5}
+.boton{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:var(--papel);border:0;border-radius:999px;padding:13px 22px;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:.05em;transition:background-color .25s,transform .2s}
+.boton:hover{background:var(--coral)}
+.boton:active{transform:scale(.97)}
+.boton.claro{background:var(--papel);color:var(--tinta)}
+.boton.claro:hover{background:var(--coral);color:#fff}
+.boton.borde{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.boton.borde:hover{background:var(--tinta);color:var(--papel)}
+.boton[disabled]{opacity:.4;pointer-events:none}
+
+
+/* Paneles laterales: ficha del producto y bolsa */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,24,26,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s}
+body.panel-abierto .velo{opacity:1;pointer-events:auto}
+.hoja{position:fixed;z-index:42;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--papel);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .55s var(--curva);box-shadow:-1px 0 0 var(--linea);visibility:hidden}
+.hoja.abierta{transform:none;visibility:visible}
+.hoja:not(.abierta){transition:transform .45s var(--curva),visibility 0s .45s}
+.hoja-cab{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 12px;border-bottom:1px solid var(--linea)}
+.hoja-cab h2{margin:0;font:500 20px/1.1 var(--f);text-transform:uppercase;letter-spacing:.05em}
+.cerrar{width:36px;height:36px;background:none;border:0;cursor:pointer;font-size:30px;line-height:1;font-weight:300}
+.hoja-cuerpo{flex:1;overflow:auto;overscroll-behavior:contain}
+.hoja-pie{border-top:1px solid var(--linea);padding:16px 22px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+
+.ficha-img{background:var(--bg,#e8e4dd);aspect-ratio:5/4;max-height:46vh;width:100%;display:grid;place-items:center;position:relative;overflow:hidden}
+.ficha-img svg{height:88%;width:auto}
+.ficha-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ficha-datos{padding:20px 22px 26px;display:grid;gap:20px}
+.ficha-tit{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ficha-tit h3{margin:0;font:500 clamp(30px,4vw,42px)/1 var(--f);text-transform:uppercase;letter-spacing:.05em}
+.ficha-tit .precio{font-size:20px;font-variant-numeric:tabular-nums}
+.ficha-sub{margin:-12px 0 0;color:var(--suave);font-size:13px}
+.ficha-desc{margin:0;font-size:15.5px;max-width:48ch}
+.elegir{display:grid;gap:8px}
+.elegir .et{display:flex;justify-content:space-between;font-size:12px}
+.elegir .et a{text-decoration:underline;text-underline-offset:2px;color:var(--suave)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-width:48px;padding:9px 12px;border:1px solid var(--linea);border-radius:6px;background:none;cursor:pointer;font-size:13.5px;font-variant-numeric:tabular-nums;transition:border-color .2s,background-color .2s,color .2s}
+.chips button:hover{border-color:var(--tinta)}
+.chips button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.chips button:disabled{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+.cortes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cortes div{background:var(--fondo);padding:12px 14px;font-size:14px}
+.cortes b{display:block;font-weight:500;font-size:12px;text-transform:uppercase;color:var(--suave);margin-bottom:4px}
+.cortes p{margin:4px 0 0;color:var(--suave);font-size:13px}
+details.medidas summary{cursor:pointer;font-size:12.5px;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between;border-top:1px solid var(--linea);padding-top:14px}
+details.medidas summary::-webkit-details-marker{display:none}
+details.medidas summary::after{content:"+";font-size:18px;line-height:.8}
+details.medidas[open] summary::after{content:"–"}
+details.medidas table{margin-top:10px;font-size:13.5px}
+details.medidas td,details.medidas th{padding:8px 6px}
+
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--linea)}
+.item .mini{aspect-ratio:3/4;background:var(--bg);display:grid;place-items:center;overflow:hidden;position:relative}
+.item .mini svg{width:90%}
+.item .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item .n{font-size:14px;text-transform:uppercase;}
+.item .t{font-size:13px;color:var(--suave);margin-top:2px}
+.item .cant{display:inline-flex;align-items:center;gap:2px;margin-top:8px;border:1px solid var(--linea);border-radius:999px}
+.item .cant button{width:28px;height:26px;border:0;background:none;cursor:pointer;font-size:15px}
+.item .cant span{min-width:18px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.item .der{text-align:right;display:grid;gap:8px;justify-items:end}
+.item .p{font-variant-numeric:tabular-nums;font-size:14px}
+.item .quitar{background:none;border:0;padding:0;cursor:pointer;font-size:12px;color:var(--suave);text-decoration:underline;text-underline-offset:2px}
+.bolsa-vacia{padding:40px 22px;color:var(--suave);display:grid;gap:16px;justify-items:start}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.total b{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.campo-nombre{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.campo-nombre input{border:0;border-bottom:1px solid var(--tinta);background:transparent;font-size:15px;padding:6px 0;border-radius:0}
+.campo-nombre input:focus{outline:none;border-bottom-width:2px}
+.aviso-pago{margin:0;font-size:13px;color:var(--suave);display:flex;gap:8px;align-items:flex-start}
+.aviso-pago svg{flex:none;width:16px;height:16px;margin-top:1px;stroke:var(--agua);fill:none;stroke-width:1.8}
+.hoja-pie .boton{justify-content:center;width:100%}
+
+.aviso{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;background:var(--tinta);color:var(--papel);padding:11px 18px;border-radius:999px;font-size:13.5px;transition:.35s;z-index:60;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<canvas class="agua-fija" id="aguaGL" aria-hidden="true"></canvas>
+
+<header class="cab wrap" id="cab">
+  <nav class="mayus" aria-label="Secciones">
+    <a href="#comprar">Cómo comprar</a>
+    <a href="#bikinis">Bikinis brasileñas</a>
+    <a href="#ropa">Ropa italiana</a>
+  </nav>
+  <a class="logo" href="#inicio" aria-label="Lairunga, ir al inicio">Lairunga</a>
+  <div class="der">
+    <button class="btn-bolsa" id="abrirBolsa" aria-label="Abrir la bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="cuenta" data-v="0">0</span></button>
+  </div>
+</header>
+
+<main>
+<div class="vista" id="v-inicio">
+  <section class="video pantalla" id="inicio" aria-label="Lairunga, bikinis">
+    <video id="video" src="media/portada-nueva.mp4" poster="media/portada-nueva-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video de la colección en la playa"></video>
+  </section>
+
+  <section class="sec carrusel-sec" id="destacados" aria-labelledby="destT">
+    <div class="sec-tit wrap-mar"><h2 id="destT">Bikinis brasileñas</h2><a class="der ver-todas mayus" href="#bikinis">ver todas →</a></div>
+    <div class="carrusel-marco">
+      <div class="carrusel" id="carrusel" tabindex="0" aria-label="Bikinis destacadas"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="comprar" aria-labelledby="comprarT"><div class="vidrio">
+    <div class="sec-tit"><h2 id="comprarT">Cómo comprar</h2></div>
+    <div class="pasos">
+      <div><span class="num">01</span><h3>Elegís</h3><p>Tocá el modelo que te guste, elegí tu talle y sumalo a la bolsa.</p></div>
+      <div><span class="num">02</span><h3>Nos escribís</h3><p>Desde la bolsa mandás el pedido por WhatsApp: el mensaje se arma solo, con modelos, talles y total.</p></div>
+      <div><span class="num">03</span><h3>Transferís</h3><p>Te confirmamos el stock y te pasamos los datos para hacer la transferencia bancaria.</p></div>
+      <div><span class="num">04</span><h3>Te llega</h3><p>Con el comprobante coordinamos por WhatsApp el envío o el retiro, en Necochea o en CABA.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<div class="vista" id="v-bikinis" hidden>
+  <section class="sec wrap" id="catalogo" aria-labelledby="catT"><div class="vidrio">
+    <div class="sec-tit"><h2 id="catT">Bikinis brasileñas</h2></div>
+    <div class="barra">
+      <div>
+        <div class="filtros mayus" role="group" aria-label="Filtrar por tipo" id="filtroTipo"></div>
+        <div class="sub" id="subWrap"><div><div class="filtros mayus" role="group" aria-label="Filtrar por estampa" id="filtroEstampa"></div></div></div>
+      </div>
+    </div>
+    <div class="grilla" id="grilla"></div>
+  </div></section>
+</div>
+
+<div class="vista" id="v-producto" hidden>
+  <div class="wrap volver-fila"><a class="volver mayus" href="#bikinis">← Todas las bikinis</a></div>
+  <section class="wrap pdp" aria-live="polite">
+    <div class="pdp-grid">
+      <div class="galeria" id="galeria"></div>
+      <div class="pdp-datos">
+        <div id="fichaCuerpo"></div>
+        <div class="pdp-acciones">
+          <button class="boton" id="sumar">Agregar al pedido</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec otras" aria-labelledby="otrasT">
+    <h2 class="otras-tit mayus wrap" id="otrasT"><span></span>Otras bikinis</h2>
+    <div class="carrusel" id="otras"></div>
+  </section>
+</div>
+
+<div class="vista" id="v-ropa" hidden>
+  <section class="sec wrap" id="ropaSec" aria-labelledby="ropaT">
+    <div class="sec-tit"><h2 id="ropaT">Ropa italiana</h2></div>
+    <p class="proximo">Próximamente</p>
+  </section>
+</div>
+
+<div class="vista legal" id="v-privacidad" hidden>
+  <section class="sec wrap">
+    <p class="legal-sup mayus">Legal</p>
+    <h1>Política de privacidad</h1>
+    <p class="legal-fecha">Última actualización: 30 de diciembre de 2026</p>
+
+    <h2>La web no recopila datos</h2>
+    <p>Esta web es un catálogo: no tiene formularios ni cuentas, y no usa herramientas de análisis de visitas ni de publicidad. La bolsa y el nombre que escribas en ella quedan guardados solo en tu dispositivo, para que no se pierdan si cerrás la página, y no se envían a Lairunga. Podés borrarlos vaciando la bolsa.</p>
+
+    <h2>Los datos que nos das por WhatsApp</h2>
+    <p>Cuando hacés un pedido por WhatsApp nos pasás tu nombre, tu teléfono, los datos de entrega y el comprobante de la transferencia. Los usamos solo para gestionar tu compra, el envío y los cambios o devoluciones, y no los compartimos con nadie. WhatsApp es un servicio de Meta, con su propia política de privacidad.</p>
+
+    <h2>Tus derechos</h2>
+    <p>Podés pedirnos ver, corregir o borrar tus datos cuando quieras, escribiéndonos por WhatsApp al <a href="#" data-wa>+54 9 11 7082-2223</a> o por Instagram a <a href="https://www.instagram.com/lairunga/" target="_blank" rel="noopener">@lairunga</a>, conforme a la Ley 25.326 de Protección de Datos Personales. La Agencia de Acceso a la Información Pública es la autoridad de control en la materia.</p>
+    <p>Responsables: Francesca Cozzani y Chabela Cozzani, titulares de Lairunga.</p>
+  </section>
+</div>
+
+<div class="vista legal" id="v-terminos" hidden>
+  <section class="sec wrap">
+    <p class="legal-sup mayus">Legal</p>
+    <h1>Términos, envíos y retiros</h1>
+
+    <h2>1. Información general</h2>
+    <p>Lairunga es una marca de bikinis brasileñas y ropa italiana a cargo de Francesca Cozzani y Chabela Cozzani (CUIT 27-46214877-7), con domicilio en Thames 2263, CABA (C1425), Argentina.</p>
+    <p>La web funciona como catálogo: muestra los productos, sus precios, talles y colores. Las compras se coordinan y se pagan por WhatsApp. Armar la bolsa en la web no es una compra confirmada.</p>
+
+    <h2>2. Productos y precios</h2>
+    <p>Todos los productos están sujetos a disponibilidad de stock, que se confirma por WhatsApp antes del pago. Los colores pueden verse levemente distintos según la pantalla.</p>
+    <p>Los precios están en pesos argentinos y pueden actualizarse para futuras compras. El precio de cada bikini corresponde al conjunto completo. Antes del pago te informamos el importe total, con el envío incluido si corresponde, y una vez confirmada la compra se respeta el precio acordado.</p>
+
+    <h2>3. Pago y reserva</h2>
+    <p>El único medio de pago es la transferencia bancaria. Los datos para transferir te los enviamos por WhatsApp una vez confirmado el stock.</p>
+    <p>Desde ese momento tenés 24 horas corridas para transferir, y durante ese plazo las prendas quedan reservadas. Si no recibimos el pago, la reserva queda sin efecto. El pedido queda confirmado cuando el pago total está acreditado.</p>
+
+    <h2>4. Envíos y retiros</h2>
+    <p>Por ahora entregamos solo en Necochea y en CABA, de dos formas:</p>
+    <ul>
+      <li><b>Retiro:</b> sin costo, en el lugar y horario que coordinemos por WhatsApp.</li>
+      <li><b>Envío dentro de Necochea o de CABA:</b> a coordinar por WhatsApp. Si tiene costo, te lo informamos antes del pago, junto con el importe total.</li>
+    </ul>
+
+    <h2>5. Talles</h2>
+    <p>Cada bikini se vende como conjunto, en un mismo talle para el corpiño y la bombacha. Si tenés dudas con tu talle, consultanos por WhatsApp antes de comprar.</p>
+
+    <h2>6. Propiedad intelectual</h2>
+    <p>La marca Lairunga, su logo, las fotos y los textos de la web pertenecen a sus titulares y no pueden reproducirse sin autorización.</p>
+
+    <h2>7. Contacto</h2>
+    <p>Escribinos por WhatsApp al <a href="#" data-wa>+54 9 11 7082-2223</a> o por Instagram a <a href="https://www.instagram.com/lairunga/" target="_blank" rel="noopener">@lairunga</a>.</p>
+    <p>Estos términos se aplican sin perjuicio de los derechos reconocidos por la Ley 24.240 de Defensa del Consumidor.</p>
+  </section>
+</div>
+
+<div class="vista legal" id="v-cambios-y-devoluciones" hidden>
+  <section class="sec wrap">
+    <p class="legal-sup mayus">Legal</p>
+    <h1>Cambios y devoluciones</h1>
+
+    <h2>Cambios</h2>
+    <p>Si querés cambiar una prenda por otro talle o modelo, podés escribirnos dentro de los 30 días corridos posteriores a la recepción del pedido para coordinar el cambio.</p>
+    <p>Los cambios están sujetos a la disponibilidad de stock.</p>
+
+    <h2>Condiciones por higiene</h2>
+    <p>Por tratarse de trajes de baño, las bikinis solo se aceptan para cambio o devolución si están sin uso. Recomendamos probarlas sobre la ropa interior.</p>
+    <p>La ropa italiana debe estar sin uso y sin lavar.</p>
+
+    <h2>Devoluciones</h2>
+    <p>Si no estás conforme con tu compra, podés solicitar la devolución dentro de los 30 días corridos posteriores a la recepción del pedido, cumpliendo las condiciones de higiene de esta sección. Una vez recibida y revisada la prenda, se reintegra el importe por transferencia bancaria, conforme a las condiciones aplicables y la normativa vigente.</p>
+
+    <h2>Costos de envío por cambios y devoluciones</h2>
+    <p>Los costos de envío de los cambios y las devoluciones están a cargo de la clienta, salvo en los casos en que la normativa de defensa del consumidor disponga lo contrario.</p>
+
+    <h2>Derecho de arrepentimiento</h2>
+    <p>En las compras a distancia, la clienta puede arrepentirse de la compra dentro de los 10 días corridos desde la recepción del producto o desde la celebración del contrato, lo que ocurra último, conforme al artículo 34 de la Ley 24.240 de Defensa del Consumidor. Para hacerlo, usá el <a href="#arrepentimiento">botón de arrepentimiento</a> o avisanos por WhatsApp dentro de ese plazo.</p>
+
+    <h2>Garantía legal</h2>
+    <p>Todos los productos cuentan con la garantía prevista por la legislación argentina de defensa del consumidor. Ante un defecto de fabricación o una diferencia con lo acordado, escribinos para gestionar la solución que corresponda, sin que esto limite los derechos reconocidos por la ley.</p>
+
+    <h2>Contacto</h2>
+    <p>Para solicitar un cambio o una devolución, escribinos por WhatsApp al <a href="#" data-wa>+54 9 11 7082-2223</a> o por Instagram a <a href="https://www.instagram.com/lairunga/" target="_blank" rel="noopener">@lairunga</a>.</p>
+  </section>
+</div>
+
+<div class="vista legal" id="v-arrepentimiento" hidden>
+  <section class="sec wrap">
+    <p class="legal-sup mayus">Legal</p>
+    <h1>Botón de arrepentimiento</h1>
+    <p>Si compraste en Lairunga, podés arrepentirte de la compra dentro de los 10 días corridos desde que recibiste el producto o desde la compra, lo que ocurra último, sin dar explicaciones, conforme al artículo 34 de la Ley 24.240 y a la Resolución 424/2020.</p>
+    <p>Para hacerlo, tocá el botón: se abre WhatsApp con el pedido de arrepentimiento ya escrito. Completá tu nombre y la fecha de la compra, y envialo.</p>
+    <p class="arrep-boton"><a class="boton" id="arrepentirme" href="#" target="_blank" rel="noopener">Quiero arrepentirme de mi compra</a></p>
+    <p>Dentro de las 24 horas te respondemos con un código de identificación de tu pedido y te indicamos cómo devolver el producto. La devolución no tiene costo para vos.</p>
+  </section>
+</div>
+
+</main>
+
+<footer class="pie wrap">
+  <span class="mayus">© 2026 Lairunga</span>
+  <nav class="pie-legal" aria-label="Legal">
+    <a href="#privacidad">Política de privacidad</a><span aria-hidden="true">·</span>
+    <a href="#terminos">Términos, envíos y retiros</a><span aria-hidden="true">·</span>
+    <a href="#cambios-y-devoluciones">Cambios y devoluciones</a><span aria-hidden="true">·</span>
+    <a href="#arrepentimiento">Botón de arrepentimiento</a>
+  </nav>
+  <div class="redes">
+    <a href="#" data-wa aria-label="WhatsApp +54 9 11 7082-2223" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.7L2.3 21.7l5.1-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg></a>
+    <a href="https://www.instagram.com/lairunga/" aria-label="Instagram @lairunga" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="trazo"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="punto"/></svg></a>
+  </div>
+</footer>
+
+
+
+<div class="velo" id="velo"></div>
+
+
+<aside class="hoja" id="bolsa" aria-hidden="true" aria-labelledby="bolsaT" role="dialog">
+  <div class="hoja-cab"><h2 id="bolsaT">Pedido</h2><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+  <div class="hoja-cuerpo" id="bolsaCuerpo"></div>
+  <div class="hoja-pie" id="bolsaPie">
+    <div class="total"><span class="mayus">Total</span><b id="total">$ 0</b></div>
+    <label class="campo-nombre"><span class="mayus">Tu nombre</span><input id="nombre" autocomplete="name" placeholder="Para saber quién nos escribe"></label>
+    <p class="aviso-pago"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10V7l7-4 7 4v3M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18"/></svg>El pago es solo por transferencia bancaria. Te pasamos los datos por WhatsApp.</p>
+    <button class="boton" id="enviar">Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="js/productos.js?v=19"></script>
+<script>
+(function(){
+  var D = window.LAIRUNGA, P = D.productos;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var plata = function(n){return (n==null||isNaN(n)) ? 'Consultar' : '$ ' + Math.round(n).toLocaleString('es-AR')};
+  var importe = function(p,c){return p.precio==null ? null : p.precio*(c||1)};
+  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+  /* ---------- WhatsApp ---------- */
+  var numOk = /^\d{8,15}$/.test(D.whatsapp||'');
+  function wa(texto){ return 'https://wa.me/' + (numOk ? D.whatsapp : '') + '?text=' + encodeURIComponent(texto); }
+  $('#arrepentirme').href=wa('Hola Lairunga, quiero arrepentirme de mi compra (botón de arrepentimiento).\nNombre: \nFecha de la compra: \nProducto: ');
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.href=wa('¡Hola Lairunga! Vi la web y quería hacer una consulta.'); a.target='_blank'; a.rel='noopener'; });
+
+  /* ---------- Aviso ---------- */
+  var avT;
+  function aviso(t){ var a=$('#aviso'); a.textContent=t; a.classList.add('ver'); clearTimeout(avT); avT=setTimeout(function(){a.classList.remove('ver')},2600); }
+
+  /* ---------- Dibujo de cada bikini (hasta que haya fotos) ---------- */
+  function patron(id, d){
+    var c1=d.c1, c2=d.c2||'#fff', c3=d.c3||c2, s='';
+    switch(d.pat){
+      case 'rayas': var w=d.ancho||16;
+        s='<pattern id="'+id+'" width="'+w+'" height="'+w+'" patternUnits="userSpaceOnUse" patternTransform="rotate('+(d.ang||0)+')"><rect width="'+w+'" height="'+w+'" fill="'+c1+'"/><rect width="'+w+'" height="'+(w/2)+'" fill="'+c2+'"/></pattern>'; break;
+      case 'puntos': var p=d.paso||20, r=d.r||4;
+        s='<pattern id="'+id+'" width="'+p+'" height="'+p+'" patternUnits="userSpaceOnUse"><rect width="'+p+'" height="'+p+'" fill="'+c1+'"/><circle cx="'+(p/4)+'" cy="'+(p/4)+'" r="'+r+'" fill="'+c2+'"/><circle cx="'+(p*.75)+'" cy="'+(p*.75)+'" r="'+r+'" fill="'+c2+'"/></pattern>'; break;
+      case 'cuadrille':
+        s='<pattern id="'+id+'" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="'+c1+'"/><rect width="13" height="26" fill="'+c2+'" opacity=".5"/><rect width="26" height="13" fill="'+c2+'" opacity=".5"/></pattern>'; break;
+      case 'leopardo':
+        var m=[[12,14,1],[42,9,.8],[28,36,1.1],[54,44,.9],[9,50,.85],[44,62,.7]], g='';
+        m.forEach(function(q){ g+='<g transform="translate('+q[0]+' '+q[1]+') scale('+q[2]+') rotate('+(q[0]*7)+')"><ellipse rx="5" ry="4" fill="'+c3+'"/><path d="M-8 -2 Q-7 -8 -1 -8 M3 -8 Q8 -6 8 0 M7 4 Q4 8 -2 7 M-5 6 Q-8 4 -8 1" stroke="'+c2+'" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>'; });
+        s='<pattern id="'+id+'" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="'+c1+'"/>'+g+'</pattern>'; break;
+      case 'cebra':
+        s='<pattern id="'+id+'" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="44" height="44" fill="'+c1+'"/><path d="M0 6 Q11 0 22 7 T44 6 L44 12 Q33 8 22 14 T0 12Z M0 26 Q14 20 24 28 T44 26 L44 31 Q30 28 20 34 T0 32Z" fill="'+c2+'"/></pattern>'; break;
+      case 'flores':
+        var f=function(x,y,k){var o='<g transform="translate('+x+' '+y+') scale('+k+')">';for(var i=0;i<5;i++){var a=i*Math.PI*2/5;o+='<circle cx="'+(Math.cos(a)*5).toFixed(2)+'" cy="'+(Math.sin(a)*5).toFixed(2)+'" r="4.2" fill="'+c2+'"/>';}return o+'<circle r="2.6" fill="'+c3+'"/></g>';};
+        s='<pattern id="'+id+'" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="'+c1+'"/>'+f(11,11,1)+f(31,29,.8)+f(32,6,.45)+f(6,33,.5)+'</pattern>'; break;
+    }
+    return s;
+  }
+  var cuentaId=0;
+  function bikini(p){
+    var d=p.dibujo, id='pt'+(cuentaId++), def=patron(id,d), fill=def?'url(#'+id+')':d.c1;
+    var linea='rgba(20,20,20,.22)', cordon=d.pat==='lisa'?d.c1:(d.c2||d.c1);
+    var top = d.top==='bandeau'
+      ? '<path d="M44 160 L256 160" stroke="'+cordon+'" stroke-width="3"/><path d="M78 138 Q150 124 222 138 L224 184 Q150 200 76 184Z" fill="'+fill+'" stroke="'+linea+'"/><path d="M150 131 Q141 160 150 194 Q159 160 150 131Z" fill="rgba(0,0,0,.14)"/><path d="M96 136 L104 92 M204 136 L196 92" stroke="'+cordon+'" stroke-width="3" stroke-dasharray="3 3"/>'
+      : '<path d="M40 184 L260 184" stroke="'+cordon+'" stroke-width="3"/><path d="M116 98 L132 38 M184 98 L168 38" stroke="'+cordon+'" stroke-width="3"/><path d="M146 184 L84 184 Q88 132 116 96 Q140 136 146 184Z" fill="'+fill+'" stroke="'+linea+'"/><path d="M154 184 L216 184 Q212 132 184 96 Q160 136 154 184Z" fill="'+fill+'" stroke="'+linea+'"/>';
+    var abajo = d.abajo==='alto'
+      ? '<path d="M76 232 Q150 240 224 232 L221 262 Q206 302 150 344 Q94 302 79 262Z" fill="'+fill+'" stroke="'+linea+'"/>'
+      : '<path d="M72 250 Q150 258 228 250 Q222 274 198 294 Q168 318 150 344 Q132 318 102 294 Q78 274 72 250Z" fill="'+fill+'" stroke="'+linea+'"/><path d="M72 251 L52 268 M72 251 L50 244 M228 251 L248 268 M228 251 L250 244" stroke="'+cordon+'" stroke-width="3" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 300 380" aria-hidden="true"><defs>'+def+'</defs>'+top+abajo+'</svg>';
+  }
+  function fotoDe(p,color){ if(p.colores&&p.colores.length){ var c=p.colores.filter(function(x){return x.nombre===color})[0]||p.colores[0]; return {src:c.foto,alt:'Bikini '+p.nombre+' '+c.nombre.toLowerCase()}; } return p.foto?{src:p.foto,alt:'Bikini '+p.nombre}:null; }
+  function imagen(p,color){ var f=fotoDe(p,color); return f ? '<img src="'+esc(f.src)+'" alt="'+esc(f.alt)+'" loading="lazy">' : bikini(p); }
+
+  /* ---------- Filtros: tipo → estampa ---------- */
+  var estado={tipo:'todo', estampa:'todas'};
+  function cuenta(f){return P.filter(f).length}
+  function pintarFiltros(){
+    var tipos=[['todo','Todo',P.length],['lisa','Lisas',cuenta(function(p){return p.tipo==='lisa'})],['estampa','Con estampa',cuenta(function(p){return p.tipo==='estampa'})]];
+    $('#filtroTipo').innerHTML=tipos.map(function(t){return '<button data-tipo="'+t[0]+'" aria-pressed="'+(estado.tipo===t[0])+'">'+t[1]+'</button>'}).join('');
+    var usadas=Object.keys(D.estampas).filter(function(k){return P.some(function(p){return p.estampa===k})});
+    var subs=[['todas','Todas las estampas',cuenta(function(p){return p.tipo==='estampa'})]].concat(usadas.map(function(k){return [k,D.estampas[k],cuenta(function(p){return p.estampa===k})]}));
+    $('#filtroEstampa').innerHTML=subs.map(function(t){return '<button data-estampa="'+t[0]+'" aria-pressed="'+(estado.estampa===t[0])+'">'+t[1]+'</button>'}).join('');
+    $('#subWrap').classList.toggle('abierta',estado.tipo==='estampa');
+    $('#subWrap').setAttribute('aria-hidden',String(estado.tipo!=='estampa'));
+    [].forEach.call($('#filtroEstampa').querySelectorAll('button'),function(b){b.tabIndex=estado.tipo==='estampa'?0:-1});
+  }
+  $('#filtroTipo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('#grilla').classList.add('animar');estado.tipo=b.dataset.tipo;estado.estampa='todas';pintarFiltros();pintarGrilla();});
+  $('#filtroEstampa').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('#grilla').classList.add('animar');estado.estampa=b.dataset.estampa;pintarFiltros();pintarGrilla();});
+  [].forEach.call(document.querySelectorAll('[data-ir]'),function(a){a.addEventListener('click',function(){estado.tipo=a.dataset.ir;estado.estampa='todas';pintarFiltros();pintarGrilla();})});
+
+  function etiquetaTipo(p){return p.tipo==='lisa'?'lisa':(D.estampas[p.estampa]||'estampa')}
+  function tarjeta(p,i){
+    var tl=p.talles.map(function(t){return (p.agotados||[]).indexOf(t)>-1?'<s>'+t+'</s>':t}).join(' · ');
+    return '<article class="prod" data-id="'+p.id+'" style="--bg:'+p.dibujo.fondo+';animation-delay:'+(i*40)+'ms" tabindex="0" aria-label="'+esc(p.nombre)+', '+plata(p.precio)+'">'+
+      '<div class="marco">'+imagen(p)+(p.colores&&p.colores[1]?'<img class="alt" src="'+esc(p.colores[1].foto)+'" alt="" loading="lazy">':'')+(p.tag?'<span class="tag mayus">'+esc(p.tag)+'</span>':'')+'</div>'+
+      '<div class="info"><span class="nombre mayus">'+esc(p.nombre)+'</span><span class="precio">'+plata(p.precio)+'</span><button class="ver mayus" tabindex="-1">Ver</button><span class="talles-mini">'+tl+(p.colores?'<span class="puntos-color">'+p.colores.map(function(c){return '<i style="background:'+c.muestra+'" title="'+esc(c.nombre)+'"></i>'}).join('')+'</span>':'')+'</span></div></article>';
+  }
+  function pintarGrilla(){
+    var lista=P.filter(function(p){
+      if(estado.tipo!=='todo' && p.tipo!==estado.tipo) return false;
+      if(estado.tipo==='estampa' && estado.estampa!=='todas' && p.estampa!==estado.estampa) return false;
+      return true;
+    });
+    var g=$('#grilla');
+    if(!lista.length){g.innerHTML='<p class="vacio">No hay modelos en esta sección por ahora.</p>';return;}
+    g.innerHTML=lista.map(tarjeta).join('');
+    if(!reduce) g.querySelectorAll('.marco').forEach(gotear);
+  }
+  function irA(id){ location.hash='#bikini/'+encodeURIComponent(id); }
+  ['#grilla','#carrusel','#otras'].forEach(function(sel){
+    $(sel).addEventListener('click',function(e){var a=e.target.closest('.prod');if(a)irA(a.dataset.id)});
+    $(sel).addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('prod')){e.preventDefault();irA(e.target.dataset.id)}});
+  });
+  function gotear(m){
+    var last=0;
+    m.addEventListener('pointermove',function(e){
+      var t=performance.now(); if(t-last<520) return; last=t;
+      var r=m.getBoundingClientRect(), g=document.createElement('span');
+      g.className='gota'; g.style.left=(e.clientX-r.left)+'px'; g.style.top=(e.clientY-r.top)+'px';
+      g.innerHTML='<i></i><i></i><i></i>'; m.appendChild(g); setTimeout(function(){g.remove()},1900);
+    });
+  }
+
+  /* ---------- Paneles ---------- */
+  var abierto=null, ultimoFoco=null;
+  function abrir(panel){
+    if(abierto && abierto!==panel) cerrarPanel(true);
+    ultimoFoco=document.activeElement; abierto=panel;
+    panel.classList.add('abierta'); panel.setAttribute('aria-hidden','false'); document.body.classList.add('panel-abierto');
+    setTimeout(function(){var c=panel.querySelector('.cerrar'); c&&c.focus({preventScroll:true})},60);
+  }
+  function cerrarPanel(sinFoco){
+    if(!abierto) return;
+    abierto.classList.remove('abierta'); abierto.setAttribute('aria-hidden','true'); abierto=null;
+    document.body.classList.remove('panel-abierto');
+    if(!sinFoco && ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({preventScroll:true});
+  }
+  $('#velo').onclick=function(){cerrarPanel()};
+  document.querySelectorAll('[data-cerrar]').forEach(function(b){b.onclick=function(){cerrarPanel()}});
+  addEventListener('keydown',function(e){if(e.key==='Escape')cerrarPanel()});
+
+  /* ---------- Ficha ---------- */
+  var actual=null, sel={talle:null};
+  function rango(r){return r[0]+'–'+r[1]}
+  var fotos=[], fotoI=0;
+  function abrirFicha(id){
+    var p=P.filter(function(x){return x.id===id})[0]; if(!p){ location.replace('#bikinis'); return; }
+    actual=p; sel={talle:null,color:p.colores?p.colores[0].nombre:null};
+    var chips=function(cual){return p.talles.map(function(t){var ag=(p.agotados||[]).indexOf(t)>-1;return '<button data-parte="'+cual+'" data-t="'+t+'" aria-pressed="false"'+(ag?' disabled title="Sin stock"':'')+'>'+t+'</button>'}).join('')};
+    var filas=D.talles.filter(function(t){return p.talles.indexOf(t.t)>-1}).map(function(t){return '<tr><td>'+t.t+'</td><td>'+rango(t.busto)+'</td><td>'+rango(t.bajoBusto)+'</td><td>'+rango(t.cadera)+'</td></tr>'}).join('');
+    /* fotos: las de cada color (foto o fotos[]), o la foto suelta, o el dibujo */
+    fotos=[];
+    if(p.colores) p.colores.forEach(function(c){ (c.fotos||[c.foto]).forEach(function(src){ if(src) fotos.push({src:src,color:c.nombre,alt:'Bikini '+p.nombre+' '+c.nombre.toLowerCase()}); }); });
+    else (p.fotos||(p.foto?[p.foto]:[])).forEach(function(src){ fotos.push({src:src,alt:'Bikini '+p.nombre}); });
+    fotoI=0; pintarGaleria();
+    $('#fichaCuerpo').innerHTML=
+        '<h1 class="pdp-nombre mayus">'+esc(p.nombre)+'</h1>'+
+        '<p class="pdp-precio">'+plata(p.precio)+'</p>'+
+        (p.colores?'<div class="elegir"><span class="et mayus">Color</span><div class="chips colores" data-chips="color">'+p.colores.map(function(c,i){return '<button data-parte="color" data-t="'+esc(c.nombre)+'" aria-pressed="'+(i===0)+'"><i style="background:'+c.muestra+'"></i>'+esc(c.nombre)+'</button>'}).join('')+'</div></div>':'')+
+        '<div class="elegir"><span class="et mayus">Talle</span><div class="chips" data-chips="talle">'+chips('talle')+'</div></div>'+
+        '';
+    actualizarBotones();
+    /* otras bikinis: las que siguen en el catálogo */
+    var k=P.indexOf(p), otras=[]; for(var n=1;n<P.length&&otras.length<8;n++) otras.push(P[(k+n)%P.length]);
+    $('#otras').innerHTML=otras.map(tarjeta).join('');
+    if(!reduce) $('#otras').querySelectorAll('.marco').forEach(gotear);
+    $('#otras').scrollLeft=0;
+    document.title=p.nombre+' · Lairunga';
+  }
+  function pintarGaleria(){
+    var g=$('#galeria'), p=actual;
+    if(!fotos.length){ g.innerHTML='<div class="g-grande" style="--bg:'+p.dibujo.fondo+'">'+bikini(p)+'</div>'; g.classList.add('sola'); return; }
+    g.classList.toggle('sola',fotos.length<2);
+    g.innerHTML=(fotos.length>1?'<div class="g-miniaturas" role="tablist" aria-label="Fotos">'+fotos.map(function(f,i){return '<button role="tab" data-foto="'+i+'" aria-selected="'+(i===fotoI)+'" aria-label="Foto '+(i+1)+'"><img src="'+esc(f.src)+'" alt="" loading="lazy"></button>'}).join('')+'</div>':'')+
+      '<div class="g-grande" style="--bg:'+p.dibujo.fondo+'">'+fotos.map(function(f,i){return '<img src="'+esc(f.src)+'" alt="'+esc(f.alt)+'"'+(i===fotoI?' class="ver"':'')+'>'}).join('')+
+      (fotos.length>1?'<button class="g-flecha ant" data-paso="-1" aria-label="Foto anterior">‹</button><button class="g-flecha sig" data-paso="1" aria-label="Foto siguiente">›</button><span class="g-cuenta">Foto '+(fotoI+1)+' de '+fotos.length+'</span>':'')+'</div>';
+  }
+  function verFoto(i,desdeColor){
+    if(!fotos.length) return;
+    fotoI=(i+fotos.length)%fotos.length;
+    $('#galeria').querySelectorAll('.g-grande img').forEach(function(im,n){im.classList.toggle('ver',n===fotoI)});
+    $('#galeria').querySelectorAll('.g-miniaturas button').forEach(function(b,n){b.setAttribute('aria-selected',String(n===fotoI))});
+    var c=$('#galeria .g-cuenta'); if(c) c.textContent='Foto '+(fotoI+1)+' de '+fotos.length;
+    var col=fotos[fotoI].color;
+    if(!desdeColor && col && col!==sel.color){ sel.color=col; $('#fichaCuerpo').querySelectorAll('[data-parte="color"]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.t===col))}); actualizarBotones(); }
+  }
+  $('#galeria').addEventListener('click',function(e){
+    var b=e.target.closest('[data-foto],[data-paso]'); if(!b) return;
+    if(b.dataset.foto!==undefined) verFoto(+b.dataset.foto); else verFoto(fotoI+(+b.dataset.paso));
+  });
+  (function(){ var x0=null; var g=$('#galeria');
+    g.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    g.addEventListener('touchend',function(e){ if(x0==null) return; var d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>40) verFoto(fotoI+(d<0?1:-1)); x0=null; },{passive:true});
+  })();
+  addEventListener('keydown',function(e){ if($('#v-producto').hidden||/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')||document.body.classList.contains('panel-abierto')) return; if(e.key==='ArrowRight') verFoto(fotoI+1); if(e.key==='ArrowLeft') verFoto(fotoI-1); });
+  $('#fichaCuerpo').addEventListener('click',function(e){
+    var b=e.target.closest('.chips button');
+    if(b){ sel[b.dataset.parte]=b.dataset.t; b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+      if(b.dataset.parte==='color'){ for(var n=0;n<fotos.length;n++) if(fotos[n].color===sel.color){ verFoto(n,true); break; } }
+      actualizarBotones(); return; }
+  });
+  function actualizarBotones(){
+    var p=actual, falta=!sel.talle;
+    $('#sumar').textContent = falta ? 'Elegí tu talle' : 'Agregar al pedido';
+    $('#sumar').disabled=falta;
+    var t='¡Hola Lairunga! Me interesa el bikini '+p.nombre+(sel.color?' '+sel.color.toLowerCase():'')+(p.precio!=null?' ('+plata(p.precio)+')':'')+(sel.talle?' en talle '+sel.talle:'')+'. ¿Hay stock?';
+    var cq=$('#consultar'); if(cq) cq.href=wa(t);
+  }
+  $('#sumar').onclick=function(){
+    if(!actual||!sel.talle) return;
+    var clave=actual.id+'|'+(sel.color||'')+'|'+sel.talle, ya=bolsa.filter(function(x){return x.k===clave})[0];
+    if(ya){ aviso(actual.nombre+' ya está en tu pedido'); return; }
+    bolsa.push({k:clave,id:actual.id,color:sel.color,talle:sel.talle,c:1});
+    guardar(); pintarBolsa();
+    var bb=$('#abrirBolsa'); bb.classList.remove('salta'); void bb.offsetWidth; bb.classList.add('salta');
+    aviso(actual.nombre+' quedó en tu bolsa');
+  };
+
+  /* ---------- Bolsa ---------- */
+  var bolsa=[]; try{bolsa=JSON.parse(localStorage.getItem('lairunga-bolsa')||'[]')}catch(e){}
+  bolsa=bolsa.filter(function(x){return P.some(function(p){return p.id===x.id})});
+  function prod(id){return P.filter(function(p){return p.id===id})[0]}
+  function guardar(){try{localStorage.setItem('lairunga-bolsa',JSON.stringify(bolsa))}catch(e){}}
+  function totalBolsa(){return bolsa.reduce(function(s,x){return s+(importe(prod(x.id),x.c)||0)},0)}
+  function hayConsultar(){return bolsa.some(function(x){return prod(x.id).precio==null})}
+  function pintarBolsa(){
+    var n=bolsa.reduce(function(s,x){return s+x.c},0), c=$('#abrirBolsa .cuenta');
+    c.textContent=n; c.dataset.v=n;
+    var cu=$('#bolsaCuerpo');
+    $('#bolsaPie').hidden=!bolsa.length;
+    if(!bolsa.length){ cu.innerHTML='<div class="bolsa-vacia"><p>Tu bolsa está vacía. Elegí un modelo y tus talles.</p><a class="boton borde" href="#bikinis" data-cerrar-bolsa>Ver bikinis</a></div>'; return; }
+    cu.innerHTML=bolsa.map(function(x,i){var p=prod(x.id);return '<div class="item"><div class="mini" style="--bg:'+p.dibujo.fondo+'">'+imagen(p,x.color)+'</div><div><div class="n">'+esc(p.nombre)+'</div><div class="t">'+(x.color?esc(x.color)+' · ':'')+'Talle '+(x.talle||x.top)+'</div></div><div class="der"><span class="p">'+plata(importe(p,x.c))+'</span><button class="quitar" data-q="'+i+'">quitar</button></div></div>'}).join('');
+    $('#total').textContent=hayConsultar()?(totalBolsa()?plata(totalBolsa())+' + a consultar':'A consultar'):plata(totalBolsa());
+  }
+  $('#bolsaCuerpo').addEventListener('click',function(e){
+    var b=e.target.closest('button,[data-cerrar-bolsa]'); if(!b) return;
+    if(b.hasAttribute('data-cerrar-bolsa')){cerrarPanel(true);return;}
+    if(b.dataset.q!==undefined){bolsa.splice(+b.dataset.q,1);}
+    else if(b.dataset.d){var x=bolsa[+b.dataset.i]; x.c+=+b.dataset.d; if(x.c<1) bolsa.splice(+b.dataset.i,1);}
+    guardar(); pintarBolsa();
+  });
+  $('#abrirBolsa').onclick=function(){pintarBolsa();abrir($('#bolsa'))};
+  try{$('#nombre').value=localStorage.getItem('lairunga-nombre')||''}catch(e){}
+  $('#nombre').addEventListener('input',function(){try{localStorage.setItem('lairunga-nombre',this.value)}catch(e){}});
+  $('#enviar').onclick=function(){
+    if(!bolsa.length) return;
+    var nom=$('#nombre').value.trim();
+    var l=['¡Hola Lairunga! Quiero hacer este pedido:',''];
+    bolsa.forEach(function(x){var p=prod(x.id);l.push('• '+(x.c>1?x.c+' × ':'')+p.nombre+(x.color?' '+x.color.toLowerCase():'')+' — talle '+(x.talle||x.top)+' — '+(p.precio==null?'precio a consultar':plata(importe(p,x.c))))});
+    l.push('','Total: '+(hayConsultar()?(totalBolsa()?plata(totalBolsa())+' + lo que está a consultar':'a consultar'):plata(totalBolsa())));
+    if(nom) l.push('Nombre: '+nom);
+    l.push('','Pago por transferencia. ¿Me pasan los datos? ¡Gracias!');
+    if(!numOk) aviso('Falta cargar el número de WhatsApp en js/productos.js');
+    window.open(wa(l.join('\n')),'_blank','noopener');
+  };
+
+
+  /* ---------- Video de portada ---------- */
+  var v=$('#video'); v.muted=true;
+  if(reduce){ v.removeAttribute('autoplay'); v.pause(); }
+
+  /* ---------- Carrusel del inicio ---------- */
+  (function(){
+    var c=$('#carrusel');
+    /* las tarjetas van dos veces seguidas: al llegar a la mitad vuelve al principio sin que se note */
+    c.innerHTML=P.map(tarjeta).join('')+P.map(tarjeta).join('').replace(/<article /g,'<article aria-hidden="true" ');
+    c.querySelectorAll('[aria-hidden="true"]').forEach(function(a){a.tabIndex=-1});
+    if(!reduce) c.querySelectorAll('.marco').forEach(gotear);
+    /* se mueven solas; se frenan con el mouse encima o mientras se toca */
+    var quieto=false, x=0, antes=0, vel=0.035; /* px por ms */
+    /* con el mouse: en el medio se frena; en los extremos acelera hacia ese lado */
+    var meta=1, factor=1;
+    c.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; var r=c.getBoundingClientRect(), k=(e.clientX-r.left)/r.width; meta = k>.82 ? 5 : (k<.18 ? -5 : 0); });
+    c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') meta=1; });
+    c.addEventListener('touchstart',function(){quieto=true},{passive:true});
+    c.addEventListener('touchend',function(){setTimeout(function(){x=c.scrollLeft;quieto=false},1500)},{passive:true});
+    c.addEventListener('scroll',function(){ if(quieto) x=c.scrollLeft; },{passive:true});
+    function vuelta(){ var k=c.children; return k[P.length].offsetLeft-k[0].offsetLeft; }
+    function andar(t){
+      var dt=antes?Math.min(t-antes,120):0; antes=t;
+      if(!quieto&&!$('#v-inicio').hidden&&!document.body.classList.contains('panel-abierto')){
+        factor+=(meta-factor)*Math.min(1,dt/180);
+        var mitad=vuelta(); x+=vel*factor*dt; if(x>=mitad) x-=mitad; if(x<0) x+=mitad; c.scrollLeft=x;
+      } else if(c.scrollLeft>=vuelta()){ c.scrollLeft-=vuelta(); x=c.scrollLeft; }
+      requestAnimationFrame(andar);
+    }
+    if(!reduce) requestAnimationFrame(andar);
+  })();
+
+  /* ---------- Secciones separadas: inicio, bikinis y ropa italiana ---------- */
+  (function(){
+    var vistas={producto:$('#v-producto'),inicio:$('#v-inicio'),bikinis:$('#v-bikinis'),ropa:$('#v-ropa'),privacidad:$('#v-privacidad'),terminos:$('#v-terminos'),'cambios-y-devoluciones':$('#v-cambios-y-devoluciones'),arrepentimiento:$('#v-arrepentimiento')}, links=[].slice.call(document.querySelectorAll('.cab nav a, .pie-legal a'));
+    function ir(){
+      if(location.hash==='#envios'){ location.replace('#terminos'); return; }
+      var h=(location.hash||'#inicio').slice(1), esProd=/^bikini\//.test(h), cual=esProd?'producto':(vistas[h]&&h!=='producto'?h:'inicio'), previa=null;
+      if(esProd) abrirFicha(decodeURIComponent(h.slice(7)));
+      Object.keys(vistas).forEach(function(k){ if(!vistas[k].hidden) previa=k; vistas[k].hidden=(k!==cual); });
+      links.forEach(function(a){ var k=a.getAttribute('href').slice(1); if(k===cual||(k==='comprar'&&h==='comprar')||(k==='bikinis'&&esProd)) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+      if(cual==='inicio'){ if(!reduce) v.play().catch(function(){}); } else v.pause();
+      var arriba=function(y,suave){ document.documentElement.style.scrollBehavior='auto'; scrollTo({top:y,behavior:suave?'smooth':'instant'}); setTimeout(function(){document.documentElement.style.scrollBehavior=''},50); };
+      if(h==='comprar'){ setTimeout(function(){ var el=$('#comprar'); arriba(el.getBoundingClientRect().top+scrollY-70, previa==='inicio'&&!reduce); },30); }
+      else if(previa!==cual||h==='inicio'||esProd) setTimeout(function(){arriba(0,false)},0);
+      var tit={bikinis:'Bikinis brasileñas',ropa:'Ropa italiana',privacidad:'Política de privacidad',terminos:'Términos, envíos y retiros','cambios-y-devoluciones':'Cambios y devoluciones',arrepentimiento:'Botón de arrepentimiento'}; if(!esProd) document.title=tit[cual]?tit[cual]+' · Lairunga':'Lairunga · bikinis brasileñas y ropa italiana';
+    }
+    addEventListener('hashchange',ir); ir();
+  })();
+
+  pintarFiltros(); pintarGrilla(); pintarBolsa();
+
+  /* ---------- El agua de toda la web: el mar de la demo 9, fijo de fondo como el cielo de otro pulso ----------
+     Arriba es orilla clara con "lairunga" bajo la superficie; al bajar por la página el agua se hace honda. */
+  (function(){
+    var cv=$('#aguaGL'), cab=$('#cab'), hero=$('#inicio');
+    var ORILLA=[[.26,.59,.75],[.21,.53,.70],[.98,.82,.84]], HONDO=[[.035,.11,.21],[.012,.035,.09],[.08,.12,.24]];
+    var hd=0, hdSuave=0;
+    /* el agua queda siempre clara: hd fijo en 0 */
+    function profundidad(){ cab.classList.toggle('velado',scrollY>40); }
+    addEventListener('scroll',profundidad,{passive:true}); addEventListener('resize',profundidad); profundidad();
+
+    var gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false});
+    if(!gl){ document.body.classList.add('sin-gl'); return; }
+    var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FS=[
+'precision highp float;',
+'uniform vec2 res;uniform float t;uniform vec4 gotas[16];uniform float sc,hd;uniform vec3 uBajo,uHondo,uRosa;',
+'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+'float ruido(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);',
+' return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}',
+'vec2 mundo(vec2 uv){float asp=res.x/res.y;float z=1./(1.15-uv.y*.62);return vec2((uv.x-.5)*asp*z,z*1.6+sc)*2.4;}',
+'float altura(vec2 p){',
+' float h=0.;',
+' h+=.34*(1.-abs(sin(dot(p,vec2(.15,.99))*.9-t*.55)))-.17;',
+' h+=.22*sin(dot(p,vec2(.8,.6))*1.25-t*.85);',
+' h+=.22*sin(dot(p,vec2(-.5,.86))*1.9-t*1.15);',
+' h+=.14*sin(dot(p,vec2(.96,-.28))*2.8-t*1.55);',
+' h+=.09*sin(dot(p,vec2(.17,.98))*4.1-t*2.05);',
+' vec2 q=p*2.3+vec2(t*.22,t*.16);',
+' h+=.20*ruido(q)+.10*ruido(q*2.07-vec2(t*.45,0.))+.05*ruido(q*4.13+vec2(0.,t*.8))+.025*ruido(q*8.3-vec2(t,t*.6));',
+' h+=.018*sin(dot(p,vec2(.7,.71))*15.-t*6.2)+.014*sin(dot(p,vec2(-.8,.6))*21.-t*7.7)+.01*sin(dot(p,vec2(.1,-.99))*27.-t*9.);',
+' for(int i=0;i<16;i++){vec4 g=gotas[i];float e=t-g.z;if(e<0.||e>7.)continue;',
+'  float r=length(p-mundo(g.xy));float fr=e*1.35;',
+'  h+=g.w*sin(r*10.-e*13.5)*exp(-e*.6)*exp(-r*.9)*smoothstep(fr+.12,fr-.5,r);}',
+' return h;}',
+'void main(){',
+' vec2 uv=gl_FragCoord.xy/res;',
+' vec2 p=mundo(uv);float e=.012;',
+' float h=altura(p),hx=altura(p+vec2(e,0.))-h,hy=altura(p+vec2(0.,e))-h;',
+' vec3 n=normalize(vec3(-hx/e*.42,-hy/e*.42,1.));',
+' vec3 V=normalize(vec3(0.,-.55-uv.y*.35,1.));',
+' float F=.02+.98*pow(1.-max(dot(n,V),0.),5.);',
+' vec3 R=reflect(-V,n);',
+' vec3 cielo=mix(vec3(.88,.93,.94),vec3(.60,.78,.86),clamp(R.z,0.,1.));',
+' cielo=mix(cielo,uRosa,.38*smoothstep(.25,-.25,R.x));',
+' cielo*=mix(1.,.32,hd);',
+' vec3 L=normalize(vec3(.25,.85,.55));',
+' float sp=(pow(max(dot(R,L),0.),900.)*2.6+pow(max(dot(R,L),0.),40.)*.14)*smoothstep(.1,.85,uv.y)*(1.-hd*.65);',
+' vec3 agua=mix(uBajo*vec3(.92,1.04,.98),uHondo*vec3(.85,.92,1.02),smoothstep(0.,1.,uv.y*.9+.05));',
+' agua+=vec3(.05,.07,.07)*clamp(h,0.,1.)*(1.-hd*.5);',
+' vec2 cq=p*3.2+n.xy*.6;float c=ruido(cq+t*.35)-ruido(cq*1.03-t*.3+3.1);c=pow(1.-clamp(abs(c)*6.,0.,1.),6.);',
+' agua+=vec3(.03,.04,.04)*c*(1.-uv.y)*(1.-hd*.45);',
+' agua+=vec3(-.05,-.03,.0)*clamp(-h,0.,1.);',
+' float esp=smoothstep(.55,.85,h+.35*ruido(p*6.+t*.4))*smoothstep(.4,.75,ruido(p*11.-t*.7));',
+' agua=mix(agua,vec3(.86,.92,.93),esp*.45);',
+' vec3 col=mix(agua,cielo,F*.9*(1.-hd*.7))+sp*vec3(1.,.97,.92);',
+' col=pow(col,vec3(.96));',
+' gl_FragColor=vec4(col,1.);}'
+    ].join('\n');
+    function sh(tipo,src){var o=gl.createShader(tipo);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));return null}return o}
+    var vs=sh(gl.VERTEX_SHADER,VS), fs=sh(gl.FRAGMENT_SHADER,FS);
+    if(!vs||!fs){ document.body.classList.add('sin-gl'); return; }
+    var pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.linkProgram(pr); gl.useProgram(pr);
+    var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var la=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+    var U=function(n){return gl.getUniformLocation(pr,n)};
+    var uRes=U('res'),uT=U('t'),uG=U('gotas'),uSc=U('sc'),uHd=U('hd'),uBa=U('uBajo'),uHo=U('uHondo'),uRo=U('uRosa');
+    var gotas=new Float32Array(64), gi=0, listo=false;
+    for(var k=0;k<16;k++) gotas[k*4+2]=-99;
+
+    function medir(){
+      var dpr=Math.min(window.devicePixelRatio||1,1.25);
+      cv.width=Math.max(2,Math.round(innerWidth*dpr)); cv.height=Math.max(2,Math.round(innerHeight*dpr));
+      gl.viewport(0,0,cv.width,cv.height);
+      if(reduce&&listo) dibujar(4000);
+    }
+    addEventListener('resize',medir);
+    listo=true; medir(); dibujar(reduce?4000:performance.now());
+    if(reduce) addEventListener('scroll',function(){ if(listo) requestAnimationFrame(function(){dibujar(4000)}) },{passive:true});
+    var t0=performance.now();
+    function mezcla(i){var s=hdSuave;return [ORILLA[i][0]+(HONDO[i][0]-ORILLA[i][0])*s,ORILLA[i][1]+(HONDO[i][1]-ORILLA[i][1])*s,ORILLA[i][2]+(HONDO[i][2]-ORILLA[i][2])*s]}
+    function dibujar(now){
+      hdSuave+=(hd-hdSuave)*(reduce?1:.06);
+      gl.uniform2f(uRes,cv.width,cv.height); gl.uniform1f(uT,(now-t0)/1000+20);
+      gl.uniform1f(uSc,scrollY*.0012); gl.uniform1f(uHd,hdSuave);
+      gl.uniform3fv(uBa,mezcla(0)); gl.uniform3fv(uHo,mezcla(1)); gl.uniform3fv(uRo,mezcla(2));
+      gl.uniform4fv(uG,gotas); gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    function gota(e,fuerza){
+      gotas[gi*4]=e.clientX/innerWidth; gotas[gi*4+1]=1-e.clientY/innerHeight;
+      gotas[gi*4+2]=(performance.now()-t0)/1000+20; gotas[gi*4+3]=fuerza; gi=(gi+1)%16;
+    }
+    /* el agua responde a la mano en toda la página; tocar abre una onda más grande */
+    var ult=0;
+    addEventListener('pointermove',function(e){var n=performance.now(); if(n-ult>80){ult=n; gota(e,e.target.closest('.vidrio,.hoja')?.06:.13)}},{passive:true});
+    addEventListener('pointerdown',function(e){if(!e.target.closest('.vidrio,.hoja,button,a'))gota(e,.32)},{passive:true});
+    if(!reduce){ (function loop(now){ if(listo&&!document.hidden) dibujar(now); requestAnimationFrame(loop)})(performance.now()); }
+  })();
+})();
+</script>
+</body>
+</html>
